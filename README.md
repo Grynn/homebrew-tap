@@ -43,7 +43,7 @@ formula such as `grynn/tap/proclick` automatically adds the tap.
 ## What's included?
 
 The installable entries are **formulas**, installed with `brew install`, plus one
-**cask**, `holdings`, installed with `brew install --cask`. The directory below also
+**casks**, `holdings` and `umark`, installed with `brew install --cask`. The directory below also
 links tools that need a checkout or device signing.
 
 | Formula | What it adds | Requirements |
@@ -56,6 +56,7 @@ links tools that need a checkout or device signing.
 | Cask | What it adds | Requirements |
 | --- | --- | --- |
 | [`holdings`](https://github.com/Grynn/holdings-widget) (private) | **Holdings.app**: the IBKR holdings dashboard as a Mac app with desktop widgets. `brew install --cask grynn/tap/holdings` | macOS 14+ and Tailscale on: the download is served on the tailnet only. Then paste the Base URL, Token and Access fields into Holdings > Settings. Signed with a personal development certificate, not notarised; the cask clears the quarantine flag so it opens. |
+| [`umark`](https://github.com/Grynn/umark) | **umark.app**, a menu-bar app: ⌃H copies a link to what's in front (file, page, email, Roam block, note, chat) as a link that opens anywhere, plus the `umark` command. `brew install --cask grynn/tap/umark` | macOS 15+. Installs to `~/Applications` and keeps itself up to date (Sparkle), so `brew upgrade` leaves it alone. Signed with umark's own self-signed certificate, not notarised; the cask clears the quarantine flag so it opens. Grant Accessibility when its Settings window asks. |
 
 ### Tuya AC
 
@@ -96,7 +97,6 @@ time; the application source itself is pinned and checksummed.
 | `pyflexweb` | [pyflexweb](https://github.com/Grynn/pyflexweb) | `brew install grynn/tap/pyflexweb` | Configure your own IBKR Flex token/query IDs. |
 | `yt-transcribe` | [yt-transcribe](https://github.com/Grynn/yt-transcribe) | `brew install grynn/tap/yt-transcribe` | Apple Silicon macOS; ffmpeg and uv included; MLX model downloads on first use. |
 | `desktop-timer` | [desktop-timer](https://github.com/Grynn/desktop-timer) | `brew install grynn/tap/desktop-timer`, then `TIMER_SIGNING_TEAM=YOUR_TEAM_ID desktop-timer install` | Builds the signed macOS app and WidgetKit extension locally; requires Xcode and your signing team. |
-| `umark` | [umark](https://github.com/Grynn/umark) (private) | `brew install grynn/tap/umark`, then `umark install` | Menu-bar app: ⌃H bookmarks what's in front (file, page, email, Roam block, note) as a link that opens anywhere. macOS 15+, Xcode. `umark install` copies the app to `~/Applications`; rerun it after upgrading. Private source: needs `gh auth login` and `gh auth setup-git`. |
 
 ### Personal tools directory
 

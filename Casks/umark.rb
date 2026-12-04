@@ -1,0 +1,33 @@
+cask "umark" do
+  version "0.3.1"
+  sha256 "e2b8d1439f03b4b25b6db9bc204dc6e241eaa646d477418853897bbe0e677a26"
+
+  url "https://github.com/Grynn/umark/releases/download/v#{version}/umark-#{version}.zip"
+  name "umark"
+  desc "Copy a link to the current item in any Mac app"
+  homepage "https://github.com/Grynn/umark"
+
+  auto_updates true
+  depends_on macos: :sequoia
+
+  # Keep the location stable across upgrades for macOS permissions.
+  app "umark.app", target: "~/Applications/umark.app"
+  # The app has moved by the time binaries link, so link from where it now is.
+  # umark re-runs itself from the real path, so the link finds its bundle.
+  binary "#{Dir.home}/Applications/umark.app/Contents/MacOS/umark"
+
+  # Signed with umark's own self-signed certificate, not notarised: without
+  # this, Gatekeeper blocks the first open of the quarantined download.
+  # Sparkle's later updates arrive without the flag.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{Dir.home}/Applications/umark.app"]
+  end
+
+  # The bookmark history lives in your synced folder and ~/.config/umark; zap leaves both.
+  zap trash: [
+    "~/Library/Application Support/umark",
+    "~/Library/Caches/com.grynn.umark",
+    "~/Library/HTTPStorages/com.grynn.umark",
+    "~/Library/Preferences/com.grynn.umark.plist",
+  ]
+end
