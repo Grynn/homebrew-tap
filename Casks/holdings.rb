@@ -2,9 +2,10 @@ cask "holdings" do
   version "0.5.2"
   sha256 "53f691f7d21daa5e15215196293866718c377d3083b1d498b66b43c23a85a1ae"
 
-  # Tailnet only: private-host.invalid skips Cloudflare Access but is reachable only with Tailscale on.
-  # The repository is private, so the build is not published anywhere public.
-  url "http://private-host.invalid/public/holdings-app/Holdings-mac-#{version}.zip"
+  # The repository is private, so the build is not published anywhere public. Set
+  # HOMEBREW_HOLDINGS_URL (e.g. in ~/.homebrew/brew.env) to the folder that holds the
+  # zips. The fallback only keeps `brew tap` and `brew update` loading this cask.
+  url "#{ENV.fetch("HOMEBREW_HOLDINGS_URL", "https://holdings.invalid")}/Holdings-mac-#{version}.zip"
   name "Holdings"
   desc "IBKR holdings dashboard with desktop widgets"
   homepage "https://github.com/Grynn/holdings-widget"
@@ -26,11 +27,10 @@ cask "holdings" do
   ]
 
   caveats <<~EOS
-    Needs Tailscale on for the download.
+    The download comes from HOMEBREW_HOLDINGS_URL (see ~/.homebrew/brew.env).
 
-    Open Holdings, then Settings: paste the Base URL, Token and the two
-    Cloudflare Access fields from the Secrets section of the New Mac page
-    (your Mac-setup notes), Save, Test connection.
+    Open Holdings, then Settings: paste the Base URL, Token and Cloudflare
+    Access fields from your Mac-setup notes, Save, Test connection.
 
     Add the widget: right-click the desktop, Edit Widgets, search Holdings.
   EOS
