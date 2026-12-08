@@ -136,13 +136,14 @@ on 14 October 2026. Local-only projects stay local.
 
 Custom workflows in [alfred-scripts](https://github.com/Grynn/alfred-scripts)
 (private). Each builds with `make install-<name>` from the checkout; on a Mac that
-syncs Alfred prefs through Dropbox they are already present.
+syncs Alfred prefs through iCloud Drive they are already present.
 
 | Keyword | Workflow | What it does | Needs |
 | --- | --- | --- | --- |
 | `swap` | Swap | Sends the top window on the main display one screen right, then centres the next Cmd-Tab app on main | Accessibility + System Events permission |
 | `tile` | Tile | Puts the last two apps side by side on the main display: front window left half, previous app right half | Accessibility + System Events permission |
 | `claw` | Claw | `claw MESSAGE` sends to the Claw Telegram DM; bare `claw` opens the chat | `share-to-claw` |
+| `later` | Read later | `later URL` posts `/later URL` to the claw chat (main OpenClaw session), which saves it to Roam | `share-to-claw` |
 | `ytq` | Video Queue | Queue a video URL, search the queue, or open the dashboard | `ytq`, `open-in-browser` |
 | `rr` | Roam Search | Searches the live Roam graph | `rr` |
 | `fplot` | Financial Charts | Stock charts and options screens | `fplot` |
