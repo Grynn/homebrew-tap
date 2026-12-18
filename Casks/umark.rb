@@ -1,6 +1,6 @@
 cask "umark" do
-  version "0.3.4"
-  sha256 "11a6bc0a7d97aea3b63e4ad50d089fd213a4376bea13dc5377cf11cf30fe7f39"
+  version "0.3.5"
+  sha256 "ff8894f4493eaf750b6dac4b8ff3086b48a2ba0a083750ca2c1414df86e2e520"
 
   url "https://github.com/Grynn/umark/releases/download/v#{version}/umark-#{version}.zip"
   name "umark"
