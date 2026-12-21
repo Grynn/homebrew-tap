@@ -1,6 +1,6 @@
 cask "ytm-air" do
-  version "0.2.0"
-  sha256 "32e2be97ddc3bd08bf29d67925d359a2e1b4cbed7d6c7e940904db31b059a313"
+  version "0.2.1"
+  sha256 "358dff106e77a75b19ce73acbcc3391491ebdd95322aa13f8f87c48c6047d173"
 
   url "https://github.com/Grynn/ytm-air/releases/download/v#{version}/YTM-Air-#{version}.zip"
   name "YTM Air"
