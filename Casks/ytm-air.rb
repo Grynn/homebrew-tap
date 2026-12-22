@@ -1,12 +1,13 @@
 cask "ytm-air" do
-  version "0.2.2"
-  sha256 "ad650871578aad5abc3dc36b40dad3655b8d4e5f9cc9bee5d2153bbd0d48f028"
+  version "0.3.0"
+  sha256 "88236793bd336a0d8765e1f8f3be18b2d51078a87a03f511bf3f108b8ffeb96b"
 
   url "https://github.com/Grynn/ytm-air/releases/download/v#{version}/YTM-Air-#{version}.zip"
   name "YTM Air"
   desc "YouTube Music in its own window, with AirPlay just for that window"
   homepage "https://github.com/Grynn/ytm-air"
 
+  auto_updates true
   depends_on macos: :sonoma
 
   app "YTMAir.app", target: "YTM Air.app"
